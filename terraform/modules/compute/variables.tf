@@ -59,3 +59,8 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "ami_prefix" {
+  type = string
+  description = "Prefix used to filter AMIs for each environment"
+}

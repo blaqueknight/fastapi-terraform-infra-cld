@@ -44,3 +44,7 @@ variable "key_name" {
   type        = string
   default     = ""
 }
+variable "ami_prefix" {
+  type        = string
+  description = "Prefix used to filter AMIs for each environment"
+}

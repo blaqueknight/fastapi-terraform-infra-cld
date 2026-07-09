@@ -1,11 +1,11 @@
 # Data source for latest Amazon Linux 2023 AMI
-data "aws_ami" "amazon_linux_2023" {
+data "aws_ami" "latest" {
+  owners      = ["self"]
   most_recent = true
-  owners      = ["amazon"]
 
   filter {
     name   = "name"
-    values = ["al2023-ami-*-x86_64"]
+    values = ["${var.ami_prefix}*"]
   }
 
   filter {
@@ -170,7 +170,7 @@ resource "aws_lb_listener" "http" {
 # Launch Template
 resource "aws_launch_template" "main" {
   name_prefix   = "${var.project_name}-${var.environment}-"
-  image_id      = data.aws_ami.amazon_linux_2023.id
+  image_id      = data.aws_ami.latest.id
   instance_type = var.instance_type
   key_name      = var.key_name != "" ? var.key_name : null
 
